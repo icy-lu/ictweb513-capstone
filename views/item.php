@@ -14,8 +14,9 @@
             <?php if ((int) $dish['quantity_remaining'] <= 0): ?>
                 <span class="sold-out">SOLD OUT</span>
             <?php else: ?>
-                <form method="get" action="index.php" class="inline-form">
+                <form method="post" action="index.php" class="inline-form">
                     <input type="hidden" name="page" value="cart-add">
+                    <?= csrf_field() ?>
                     <input type="hidden" name="id" value="<?= (int) $dish['id'] ?>">
                     <label for="qty">Quantity</label>
                     <input id="qty" type="number" name="qty" value="1" min="1" max="<?= (int) $dish['quantity_remaining'] ?>">
@@ -39,7 +40,8 @@
     <?php endif; ?>
 
     <h3>Leave a review</h3>
-    <form method="post" action="<?= e(url('review')) ?>">
+    <form method="post" action="<?= e(url('review')) ?>" class="panel-form">
+        <?= csrf_field() ?>
         <input type="hidden" name="dish_id" value="<?= (int) $dish['id'] ?>">
         <div class="form-group">
             <label for="rating">Rating</label>

@@ -6,6 +6,7 @@
     <?php if (!$queue): ?>
         <p>No orders waiting.</p>
     <?php else: ?>
+        <div class="table-wrap">
         <table class="table">
             <thead><tr><th>Order</th><th>Customer</th><th>Dishes</th><th>Total</th><th>Waiting</th><th>Status</th><th>Action</th></tr></thead>
             <tbody>
@@ -30,6 +31,7 @@
                     <td>
                         <?php if ($next): ?>
                             <form method="post" action="<?= e(url('advance')) ?>" class="inline">
+                                <?= csrf_field() ?>
                                 <input type="hidden" name="order_id" value="<?= (int) $order['id'] ?>">
                                 <button class="btn small" type="submit">Mark <?= e($next) ?></button>
                             </form>
@@ -41,6 +43,7 @@
             <?php endforeach; ?>
             </tbody>
         </table>
+        </div>
     <?php endif; ?>
 </div>
 <?php include __DIR__ . '/partials/staff_footer.php'; ?>

@@ -13,6 +13,7 @@
             <?php if (!empty($order['address'])): ?>Address: <?= e($order['address']) ?><br><?php endif; ?>
             Placed: <?= e($order['created_at']) ?> · Payment: <?= e($order['payment_method']) ?>
         </p>
+        <div class="table-wrap">
         <table class="table">
             <thead><tr><th>Dish</th><th>Quantity</th><th>Unit price</th><th>Line total</th></tr></thead>
             <tbody>
@@ -29,6 +30,7 @@
             <tr><td colspan="3"><strong>Grand total</strong></td><td><strong><?= money($grand) ?></strong></td></tr>
             </tbody>
         </table>
+        </div>
 
         <h3>Lifecycle</h3>
         <ol class="timeline wide">
@@ -39,7 +41,8 @@
         <p>Current status: <strong><?= e($labels[$order['status']] ?? $order['status']) ?></strong></p>
 
         <?php if (in_array($order['status'], ['new', 'confirmed', 'preparing'], true)): ?>
-            <form method="post" action="<?= e(url('cancel')) ?>">
+            <form method="post" action="<?= e(url('cancel')) ?>" class="panel-form">
+                <?= csrf_field() ?>
                 <input type="hidden" name="order_id" value="<?= (int) $order['id'] ?>">
                 <button class="btn danger" type="submit">Cancel order and restore stock</button>
             </form>

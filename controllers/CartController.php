@@ -13,8 +13,9 @@ class CartController
 
     public function add()
     {
-        $id = (int) query_param('id', 0);
-        $qty = (int) query_param('qty', 1);
+        csrf_check();
+        $id = (int) post('id', query_param('id', 0));
+        $qty = (int) post('qty', query_param('qty', 1));
         $error = (new CartModel())->add($id, $qty);
         if ($error !== '') {
             $_SESSION['flash'] = $error;
@@ -24,6 +25,7 @@ class CartController
 
     public function update()
     {
+        csrf_check();
         $cart = new CartModel();
         $quantities = $_POST['qty'] ?? [];
         foreach ((array) $quantities as $dishId => $qty) {
@@ -34,7 +36,8 @@ class CartController
 
     public function remove()
     {
-        (new CartModel())->remove((int) query_param('id', 0));
+        csrf_check();
+        (new CartModel())->remove((int) post('id', query_param('id', 0)));
         redirect('cart');
     }
 }

@@ -12,6 +12,7 @@
         <?php if (!$orders): ?>
             <p class="flash">No orders found for <?= e($phone) ?>.</p>
         <?php else: ?>
+            <div class="table-wrap">
             <table class="table">
                 <thead><tr><th>Order</th><th>Placed</th><th>Type</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
                 <tbody>
@@ -25,6 +26,7 @@
                         <td>
                             <a href="<?= e(url('status', ['id' => $order['id']])) ?>">Status</a>
                             <form method="post" action="<?= e(url('reorder')) ?>" class="inline">
+                                <?= csrf_field() ?>
                                 <input type="hidden" name="order_id" value="<?= (int) $order['id'] ?>">
                                 <button class="btn small" type="submit">Reorder</button>
                             </form>
@@ -33,6 +35,7 @@
                 <?php endforeach; ?>
                 </tbody>
             </table>
+            </div>
             <p class="muted">Reorder copies every line item back into your cart at today's prices, then opens the checkout.</p>
         <?php endif; ?>
     <?php endif; ?>

@@ -2,8 +2,8 @@
 /**
  * Single entry point. Every page is reached through index.php?page=...
  */
-session_start();
 require __DIR__ . '/db.php';
+start_session();
 
 require __DIR__ . '/models/MenuModel.php';
 require __DIR__ . '/models/CartModel.php';

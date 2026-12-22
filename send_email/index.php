@@ -4,8 +4,8 @@
  * The ticket id and validation errors come back through the session.
  * Layout reuses the main site header and footer so the navigation matches.
  */
-session_start();
 require __DIR__ . '/../db.php';   // config + e() + url() helpers used by the shared header
+start_session();
 
 $errors = $_SESSION['support_errors'] ?? [];
 $old = $_SESSION['support_old'] ?? ['name' => '', 'email' => '', 'subject' => '', 'message' => ''];
@@ -19,7 +19,8 @@ require __DIR__ . '/../views/partials/header.php';
 <div class="container">
     <h2 style="text-align:center;">Customer Support</h2>
     <p style="text-align:center;">Questions about an order, a booking or the menu? Send us a message and we will reply to your email.</p>
-    <form action="send.php" method="post" novalidate>
+    <form action="send.php" method="post" novalidate class="panel-form">
+        <?= csrf_field() ?>
         <div class="form-group">
             <label for="name">Name (required)</label>
             <input type="text" id="name" name="name" required minlength="2" value="<?= e($old['name']) ?>">

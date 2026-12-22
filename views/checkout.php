@@ -5,7 +5,8 @@
 
     <div class="split">
         <div>
-            <form method="post" action="<?= e(url('order-submit')) ?>">
+            <form method="post" action="<?= e(url('order-submit')) ?>" class="panel-form">
+                <?= csrf_field() ?>
                 <div class="form-group">
                     <label for="customer_name">Full name</label>
                     <input id="customer_name" type="text" name="customer_name" required minlength="2">
@@ -23,7 +24,6 @@
                     <select id="order_type" name="order_type" required onchange="document.getElementById('address-row').style.display = this.value === 'delivery' ? 'block' : 'none';">
                         <option value="pickup">Pick-up</option>
                         <option value="delivery">Delivery</option>
-                        <option value="dine-in">Dine-in</option>
                     </select>
                 </div>
                 <div class="form-group" id="address-row" style="display:none;">
@@ -47,6 +47,7 @@
         </div>
         <div>
             <h3>Order summary</h3>
+            <div class="table-wrap">
             <table class="table">
                 <tbody>
                 <?php foreach ($cart['lines'] as $line): ?>
@@ -58,6 +59,7 @@
                 <tr><td><strong>Total</strong></td><td><strong><?= money($cart['total']) ?></strong></td></tr>
                 </tbody>
             </table>
+            </div>
         </div>
     </div>
 </div>

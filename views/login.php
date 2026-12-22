@@ -3,12 +3,8 @@
     <h2>Customer login</h2>
     <?php if (!empty($denied)): ?><p class="flash">Please log in to open the live menu.</p><?php endif; ?>
     <?php if ($error !== ''): ?><p class="flash error"><?= e($error) ?></p><?php endif; ?>
-    <div class="credentials">
-        <strong>Demo account for markers</strong><br>
-        Email: <code>customer@test.com</code><br>
-        Password: <code>123456</code>
-    </div>
-    <form method="post" action="<?= e(url('login-post')) ?>">
+    <form method="post" action="<?= e(url('login-post')) ?>" class="panel-form">
+        <?= csrf_field() ?>
         <input type="hidden" name="next" value="<?= e($next) ?>">
         <div class="form-group">
             <label for="email">Email</label>

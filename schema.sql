@@ -117,11 +117,11 @@ INSERT INTO menu_items (id, name, description, price, image, quantity_remaining,
 (14, 'BBQ Pork Belly',         'Twice cooked pork belly with apple slaw and sticky glaze.',               30.90, 'bbq_pork_belly.jpg', 20, 4.4, 1),
 (15, 'Grilled Salmon',         'Atlantic salmon fillet with asparagus and hollandaise.',                  34.90, 'grilled_salmon.jpg', 20, 4.5, 2);
 
--- Customer account (email: customer@test.com  password: 123456)
+-- Customer demo account (seed bcrypt hash; the plaintext password is issued privately to the assessor)
 INSERT INTO users (name, email, phone, password_hash) VALUES
 ('Icy Customer', 'customer@test.com', '0412345678', '$2y$10$PyMZ/12OYnk3aXN8srrs9ex92oAXRdMEHoytVNrOcD9UN58B0NgsK');
 
--- Staff account (username: staff  password: 123456)
+-- Staff demo account (seed bcrypt hash; the plaintext password is issued privately to the assessor)
 INSERT INTO staff (username, password_hash, role) VALUES
 ('staff', '$2y$10$PyMZ/12OYnk3aXN8srrs9ex92oAXRdMEHoytVNrOcD9UN58B0NgsK', 'manager');
 

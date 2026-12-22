@@ -8,6 +8,7 @@
     </div>
 
     <h3>Revenue, last 7 days</h3>
+    <div class="table-wrap">
     <table class="table">
         <thead><tr><th>Date</th><th>Orders</th><th>Revenue</th></tr></thead>
         <tbody>
@@ -17,8 +18,10 @@
         <?php endforeach; ?>
         </tbody>
     </table>
+    </div>
 
     <h3>Top 5 best selling dishes</h3>
+    <div class="table-wrap">
     <table class="table">
         <thead><tr><th>Dish</th><th>Quantity sold</th></tr></thead>
         <tbody>
@@ -28,8 +31,10 @@
         <?php endforeach; ?>
         </tbody>
     </table>
+    </div>
 
     <h3>Most recent 10 orders</h3>
+    <div class="table-wrap">
     <table class="table">
         <thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead>
         <tbody>
@@ -43,5 +48,6 @@
         <?php endforeach; ?>
         </tbody>
     </table>
+    </div>
 </div>
 <?php include __DIR__ . '/partials/staff_footer.php'; ?>

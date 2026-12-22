@@ -9,7 +9,7 @@
         <p>Your cart is empty.</p>
         <p><a class="btn" href="<?= e(url('menu-array')) ?>">Browse the menu</a></p>
     <?php else: ?>
-        <form method="post" action="<?= e(url('cart-update')) ?>">
+        <div class="table-wrap">
             <table class="table">
                 <thead>
                 <tr><th>Dish</th><th>Price</th><th>Quantity</th><th>Line total</th><th></th></tr>
@@ -20,20 +20,29 @@
                         <td><?= e($line['dish']['name']) ?></td>
                         <td><?= money($line['dish']['price']) ?></td>
                         <td>
-                            <input type="number" name="qty[<?= (int) $line['dish']['id'] ?>]"
+                            <input type="number" form="cart-update" name="qty[<?= (int) $line['dish']['id'] ?>]"
                                    value="<?= (int) $line['qty'] ?>" min="0" max="<?= (int) $line['dish']['quantity_remaining'] ?>">
                         </td>
                         <td><?= money($line['line_total']) ?></td>
-                        <td><a class="link-danger" href="<?= e(url('cart-remove', ['id' => $line['dish']['id']])) ?>">Remove</a></td>
+                        <td>
+                            <form method="post" action="<?= e(url('cart-remove')) ?>" class="inline">
+                                <?= csrf_field() ?>
+                                <input type="hidden" name="id" value="<?= (int) $line['dish']['id'] ?>">
+                                <button class="link-danger" type="submit">Remove</button>
+                            </form>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>
             </table>
-            <div class="form-actions">
+        </div>
+        <div class="form-actions">
+            <form id="cart-update" method="post" action="<?= e(url('cart-update')) ?>">
+                <?= csrf_field() ?>
                 <button class="btn ghost" type="submit">Update quantities</button>
-                <a class="btn" href="<?= e(url('checkout')) ?>">Continue to checkout</a>
-            </div>
-        </form>
+            </form>
+            <a class="btn" href="<?= e(url('checkout')) ?>">Continue to checkout</a>
+        </div>
         <div class="summary">
             <p><strong>Total: <?= money($cart['total']) ?></strong></p>
         </div>

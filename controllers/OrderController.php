@@ -15,6 +15,7 @@ class OrderController
 
     public function submit()
     {
+        csrf_check();
         $cart = (new CartModel())->items();
         if (empty($cart['lines'])) {
             redirect('cart');
@@ -64,14 +65,15 @@ class OrderController
         }
 
         (new CartModel())->clear();
+        grant_order($result['order_id']);
         redirect('payment', ['id' => $result['order_id']]);
     }
 
     public function payment()
     {
         $order = (new OrderModel())->get((int) query_param('id', 0));
-        if (!$order) {
-            redirect('home');
+        if (!$order || !order_accessible($order)) {
+            redirect('lookup');
         }
         $total = (float) $order['total_price'];
         $pageTitle = 'Payment | ' . SITE_NAME;
@@ -82,11 +84,12 @@ class OrderController
     /** Simulated payment: the card number is never stored. */
     public function confirmPayment()
     {
+        csrf_check();
         $id = (int) post('order_id', 0);
         $card = preg_replace('/\D/', '', post('card_number'));
         $order = (new OrderModel())->get($id);
-        if (!$order) {
-            redirect('home');
+        if (!$order || !order_accessible($order)) {
+            redirect('lookup');
         }
         if (strlen($card) < 12) {
             $total = (float) $order['total_price'];
@@ -104,8 +107,8 @@ class OrderController
     public function thankyou()
     {
         $order = (new OrderModel())->get((int) query_param('id', 0));
-        if (!$order) {
-            redirect('home');
+        if (!$order || !order_accessible($order)) {
+            redirect('lookup');
         }
         $items = (new OrderModel())->items($order['id']);
         $pageTitle = 'Thank you | ' . SITE_NAME;
@@ -120,8 +123,10 @@ class OrderController
         $id = (int) query_param('id', 0);
         if ($id > 0) {
             $order = (new OrderModel())->get($id);
-            if ($order) {
+            if ($order && order_accessible($order)) {
                 $items = (new OrderModel())->items($id);
+            } else {
+                $order = null;
             }
         }
         $pageTitle = 'Order status | ' . SITE_NAME;
@@ -135,6 +140,9 @@ class OrderController
         $orders = [];
         if ($phone !== '') {
             $orders = (new OrderModel())->findByPhone($phone);
+            foreach ($orders as $found) {
+                grant_order($found['id']);
+            }
         }
         $pageTitle = 'Order lookup | ' . SITE_NAME;
         $active = 'lookup';
@@ -143,9 +151,10 @@ class OrderController
 
     public function reorder()
     {
+        csrf_check();
         $id = (int) post('order_id', 0);
         $order = (new OrderModel())->get($id);
-        if (!$order) {
+        if (!$order || !order_accessible($order)) {
             redirect('lookup');
         }
         $cart = new CartModel();

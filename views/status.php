@@ -28,6 +28,7 @@
                 <?php endforeach; ?>
             </ol>
         </div>
+        <div class="table-wrap">
         <table class="table">
             <thead><tr><th>Dish</th><th>Quantity</th><th>Price</th></tr></thead>
             <tbody>
@@ -36,6 +37,7 @@
             <?php endforeach; ?>
             </tbody>
         </table>
+        </div>
     <?php endif; ?>
 </div>
 <?php include __DIR__ . '/partials/footer.php'; ?>

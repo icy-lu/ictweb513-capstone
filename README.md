@@ -37,12 +37,8 @@ MVC rebuild of the restaurant capstone. No frameworks, no Composer, PHP 8 + SQLi
 3. Delete `init_db.php`.
 4. Open `http://localhost/513wk11/index.php`.
 
-Accounts:
-
-| Role | Login | Password |
-|------|-------|----------|
-| Staff | `staff` | `123456` |
-| Customer | `customer@test.com` | `123456` |
+Demo login credentials are issued privately to the assessor and are not written into
+this README or shown on any public page.
 
 ## Pages
 
@@ -76,7 +72,7 @@ Accounts:
    then two levels up, then a local file.
    If your layout differs, set the environment variable `MENU_DB=/home/sXXXXX/menu.db`.
 3. Run `…/init_db.php` once from the browser, then delete it.
-4. Do **not** upload `_legacy/` or `init_db.php` in the final ZIP.
+4. Do **not** upload `_legacy/`, `init_db.php`, `smtp_config.sample.php` or any local `menu.db` in the final ZIP.
 
 ## Email (support form)
 
@@ -106,6 +102,9 @@ screenshots or the ZIP. If SMTP is blocked by the host, the page reports
 * every query uses a prepared statement
 * all output escaped with `e()` / `htmlspecialchars`
 * passwords hashed with `password_hash`, checked with `password_verify`
+* every POST form carries a session-bound CSRF token; the controller verifies it with `hash_equals`
+* session cookies are set with `HttpOnly`, `SameSite=Lax` and `Secure` over HTTPS
+* a customer can only open payment, thank-you or status pages for an order granted to the session
 * staff pages call `StaffController::guard()` and redirect to `?page=staff-login&denied=1`
 * stock is re-checked server-side in the cart and again inside the order transaction
 * card numbers are never stored, only the last four digits

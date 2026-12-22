@@ -7,9 +7,10 @@
  * Credentials are never stored in this file: they come from ../smtp_config.php
  * (one level above the app) via config.php.
  */
-session_start();
 require __DIR__ . '/../db.php';
+start_session();
 require __DIR__ . '/../models/SupportModel.php';
+csrf_check();
 
 $name    = trim($_POST['name'] ?? '');
 $email   = trim($_POST['email'] ?? '');
@@ -60,6 +61,7 @@ if (!empty($smtp['host']) && is_file($library)) {
         $mail->Port = (int) ($smtp['port'] ?? 465);
         $mail->CharSet = 'UTF-8';
         $mail->setFrom($smtp['username'], SITE_NAME);
+        $mail->addReplyTo($email, $name);          // reply goes straight to the customer
         $mail->addAddress(SUPPORT_EMAIL);          // hard-coded support inbox
         $mail->addAddress($email);                 // copy to the customer
         $mail->Subject = $subject;

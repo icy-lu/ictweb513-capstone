@@ -13,6 +13,7 @@ class AuthController
 
     public function doLogin()
     {
+        csrf_check();
         $email = post('email');
         $password = post('password');
         $user = (new UserModel())->verify($email, $password);
@@ -39,6 +40,7 @@ class AuthController
 
     public function doRegister()
     {
+        csrf_check();
         $name = post('name');
         $email = post('email');
         $phone = preg_replace('/\s+/', '', post('phone'));

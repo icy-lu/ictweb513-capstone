@@ -22,6 +22,7 @@ class StaffController
 
     public function doLogin()
     {
+        csrf_check();
         $username = post('username');
         $password = post('password');
         $staff = (new StaffModel())->verify($username, $password);
@@ -53,6 +54,7 @@ class StaffController
     public function saveStock()
     {
         $this->guard();
+        csrf_check();
         (new MenuModel())->setStock((int) post('id', 0), (int) post('quantity_remaining', 0));
         redirect('inventory');
     }
@@ -70,6 +72,7 @@ class StaffController
     public function advance()
     {
         $this->guard();
+        csrf_check();
         [$ok, $message] = (new OrderModel())->advance((int) post('order_id', 0));
         $_SESSION['flash'] = $message;
         redirect('kitchen');
@@ -97,6 +100,7 @@ class StaffController
     public function cancel()
     {
         $this->guard();
+        csrf_check();
         [$ok, $message] = (new OrderModel())->cancel((int) post('order_id', 0));
         $_SESSION['flash'] = $message;
         redirect('orders');

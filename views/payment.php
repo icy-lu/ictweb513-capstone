@@ -3,7 +3,8 @@
     <h2 class="section-title">Payment</h2>
     <p class="muted">This is a simulated payment step for the assignment. No card details are stored or transmitted; only the last four digits are kept for the order record.</p>
     <?php if (!empty($error)): ?><p class="flash error"><?= e($error) ?></p><?php endif; ?>
-    <form method="post" action="<?= e(url('payment-confirm')) ?>">
+    <form method="post" action="<?= e(url('payment-confirm')) ?>" class="panel-form">
+        <?= csrf_field() ?>
         <input type="hidden" name="order_id" value="<?= (int) $order['id'] ?>">
         <div class="form-group">
             <label for="card_number">Card number</label>

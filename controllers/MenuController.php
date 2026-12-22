@@ -41,6 +41,7 @@ class MenuController
 
     public function review()
     {
+        csrf_check();
         $id = (int) post('dish_id', 0);
         $rating = (int) post('rating', 0);
         $comment = post('comment');

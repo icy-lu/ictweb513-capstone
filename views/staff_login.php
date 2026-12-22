@@ -10,12 +10,8 @@ require __DIR__ . '/partials/header.php';
         <p class="flash error">Access denied — staff login required.</p>
     <?php endif; ?>
     <?php if ($error !== ''): ?><p class="flash error"><?= e($error) ?></p><?php endif; ?>
-    <div class="credentials">
-        <strong>Demo account for markers</strong><br>
-        Username: <code>staff</code><br>
-        Password: <code>123456</code>
-    </div>
-    <form method="post" action="<?= e(url('staff-login-post')) ?>">
+    <form method="post" action="<?= e(url('staff-login-post')) ?>" class="panel-form">
+        <?= csrf_field() ?>
         <div class="form-group">
             <label for="username">Username</label>
             <input id="username" type="text" name="username" required autofocus>
